@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      # Bedrock / Knowledge Base config (set these for your account)
+      AWS_REGION: "${AWS_REGION:-us-east-1}"
+      KNOWLEDGE_BASE_ID: "${KNOWLEDGE_BASE_ID:-}"
+      BEDROCK_MODEL_ARN: "${BEDROCK_MODEL_ARN:-}"
+      FLASK_SECRET_KEY: "${FLASK_SECRET_KEY:-change-me}"
+
+      # If you mount ~/.aws below, this lets you pick a profile (optional)
+      AWS_PROFILE: "${AWS_PROFILE:-default}"
+
+    # Recommended for local dev: mount your AWS credentials/config read-only
+    # On macOS Docker Desktop this works with an absolute path (preferred).
+    # Edit the left side to your real home directory if needed.
+    volumes:
+      - "${HOME}/.aws:/root/.aws:ro"
+
